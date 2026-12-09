@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment Successful</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">☕ Brew With Sen</div>
+        <div class="status">● MACHINE ONLINE</div>
+    </header>
+
+    <main class="container success-container">
+
+        <div class="success-card">
+
+            <div class="success-icon">✓</div>
+
+            <p class="eyebrow">PAYMENT CONFIRMED</p>
+
+            <h1>Thank You!</h1>
+
+            <p class="subtitle">
+                Your payment was successful.
+            </p>
+
+            <div class="success-details">
+
+                <div class="payment-detail">
+                    <span>Your Drink</span>
+                    <strong>{{ drink }}</strong>
+                </div>
+
+                <div class="payment-detail">
+                    <span>Drink Price</span>
+                    <strong>₹{{ "%.2f"|format(price) }}</strong>
+                </div>
+
+                <div class="payment-detail">
+                    <span>Amount Paid</span>
+                    <strong>₹{{ "%.2f"|format(amount) }}</strong>
+                </div>
+
+                <div class="payment-detail change-row">
+                    <span>Your Change</span>
+                    <strong>₹{{ "%.2f"|format(change) }}</strong>
+                </div>
+
+            </div>
+
+            <h3 class="preparing-text">
+                ☕ Your coffee is being prepared!
+            </h3>
+
+            <a href="/" class="home-btn">Order Another Drink</a>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,291 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #F5F1EB;
+    color: #332319;
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #2D1C14;
+    color: #FFF8EF;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.status {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #B9D8AC;
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 55px 25px;
+}
+
+/* WELCOME SECTION */
+.welcome {
+    margin-bottom: 50px;
+}
+
+.eyebrow {
+    color: #A47148;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.welcome h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    line-height: 1.15;
+    color: #382317;
+}
+
+.welcome h1 span {
+    color: #A47148;
+}
+
+.subtitle {
+    color: #81766D;
+    margin-top: 15px;
+    font-size: 15px;
+}
+
+/* MENU SECTION */
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+}
+
+.section-heading p {
+    color: #8A7C70;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.drink-count {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #A47148;
+    font-weight: 700;
+}
+
+/* COFFEE GRID */
+.coffee-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+/* COFFEE CARDS */
+.coffee-card {
+    background: #FFFCF8;
+    border: 1px solid #E9DED2;
+    border-radius: 13px;
+    overflow: hidden;
+    transition: 0.25s ease;
+}
+
+.coffee-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(54, 35, 22, 0.09);
+}
+
+.coffee-image {
+    height: 145px;
+    background: #EDE1D4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+}
+
+/* COFFEE INFORMATION */
+.coffee-info {
+    padding: 20px;
+}
+
+.coffee-info h3 {
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.coffee-info p {
+    color: #93857A;
+    font-size: 12px;
+    min-height: 35px;
+    line-height: 1.5;
+}
+
+/* PRICE AND BUTTON */
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+}
+
+.card-bottom strong {
+    font-size: 19px;
+    color: #75452D;
+}
+
+.select-btn {
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    background: #6B3A26;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.select-btn:hover {
+    background: #4D291C;
+}
+
+.select-btn.selected {
+    background: #476B46;
+}
+
+/* ORDER SUMMARY */
+.order-summary {
+    margin-top: 35px;
+    padding: 23px 25px;
+    background: #E9DED2;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.summary-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #8B7463;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.order-summary h3 {
+    font-size: 18px;
+}
+
+.summary-right {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+#continue-btn {
+    border: none;
+    background: #6B3A26;
+    color: white;
+    padding: 14px 23px;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#continue-btn:disabled {
+    background: #A99A8E;
+    cursor: not-allowed;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #A18D7C;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* TABLET RESPONSIVENESS */
+@media (max-width: 750px) {
+    .coffee-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .welcome h1 {
+        font-size: 40px;
+    }
+
+    .container {
+        padding: 35px 18px;
+    }
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 480px) {
+    .coffee-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+    }
+
+    .order-summary {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .summary-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+
+.coffee-image {
+    width: 100%;
+    height: 180px;
+    background: #EDE1D4;
+    overflow: hidden;
+}
+
+.coffee-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.coffee-card:hover .coffee-image img {
+    transform: scale(1.05);
+}
+

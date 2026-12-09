@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment - Brew Station</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">☕ Brew With Sen</div>
+        <div class="status">● MACHINE ONLINE</div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <p class="eyebrow">ALMOST THERE</p>
+            <h1>Complete Your<br><span>Payment.</span></h1>
+            <p class="subtitle">Your freshly brewed coffee is waiting for you.</p>
+        </section>
+
+        <div class="payment-card">
+
+            <h2>Order Summary</h2>
+
+            <div class="payment-detail">
+                <span>Selected Drink</span>
+                <strong>{{ drink }}</strong>
+            </div>
+
+            <div class="payment-detail">
+                <span>Amount to Pay</span>
+                <strong class="payment-price">₹{{ price }}</strong>
+            </div>
+
+            <div class="payment-divider"></div>
+
+            <h3>Insert Cash</h3>
+            <p class="payment-hint">Enter the amount you want to insert.</p>
+
+            {% if error %}
+                <p class="payment-error">{{ error }}</p>
+            {% endif %}
+
+            <form action="/pay" method="POST">
+
+                <input type="hidden" name="drink" value="{{ drink }}">
+
+                <label for="amount">Enter Amount (₹)</label>
+
+                <input
+                    type="number"
+                    id="amount"
+                    name="amount"
+                    min="{{ price }}"
+                    step="1"
+                    placeholder="Example: 100"
+                    required
+                >
+
+                <button type="submit" class="pay-btn">
+                    Pay Now →
+                </button>
+
+            </form>
+
+            <p class="demo-note">
+                DEMO MODE · NO REAL MONEY WILL BE DEDUCTED
+            </p>
+
+        </div>
+
+        <a href="/" class="back-link">← Back to coffee menu</a>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Coffee Vending Machine</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">☕ Brew With Sen</div>
+        <div class="status">● MACHINE ONLINE</div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <p class="eyebrow">FRESHLY BREWED FOR YOU</p>
+            <h1>Your Coffee,<br><span>Your Moment.</span></h1>
+            <p class="subtitle">
+                Choose your favourite drink and enjoy a freshly prepared cup.
+            </p>
+        </section>
+
+        <section class="menu-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Choose Your Drink</h2>
+                    <p>Select one of our freshly prepared beverages.</p>
+                </div>
+                <span class="drink-count">06 DRINKS</span>
+            </div>
+
+            <div class="coffee-grid">
+
+                <div class="coffee-card">
+                    <div class="coffee-image">
+                        <img src="{{ url_for('static', filename='images/espresso.jpeg') }}" alt="Espresso">
+                    </div>
+                    <div class="coffee-info">
+                        <h3>Espresso</h3>
+                        <p>Rich, bold and intense coffee.</p>
+                        <div class="card-bottom">
+                            <strong>₹50</strong>
+                            <button class="select-btn" data-name="Espresso" data-price="50">Select +</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="coffee-card">
+                    <div class="coffee-image">
+                        <img src="{{ url_for('static', filename='images/cappuccino.jpeg') }}" alt="cappuccino">
+                    </div>
+                    <div class="coffee-info">
+                        <h3>Cappuccino</h3>
+                        <p>Espresso with steamed milk foam.</p>
+                        <div class="card-bottom">
+                            <strong>₹80</strong>
+                            <button class="select-btn" data-name="Cappuccino" data-price="80">Select +</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="coffee-card">
+                    <div class="coffee-image">
+                        <img src="{{ url_for('static', filename='images/latte.jpeg') }}" alt="latte">
+                    </div>
+                    <div class="coffee-info">
+                        <h3>Latte</h3>
+                        <p>Smooth espresso with creamy milk.</p>
+                        <div class="card-bottom">
+                            <strong>₹90</strong>
+                            <button class="select-btn" data-name="Latte" data-price="90">Select +</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="coffee-card">
+                    <div class="coffee-image">
+                        <img src="{{ url_for('static', filename='images/filterCoffee.jpg') }}" alt="filterCoffee">
+                    </div>
+                    <div class="coffee-info">
+                        <h3>Indian Filter Coffee</h3>
+                        <p>Traditional South Indian filter coffee.</p>
+                        <div class="card-bottom">
+                            <strong>₹40</strong>
+                            <button class="select-btn" data-name="Indian Filter Coffee" data-price="40">Select +</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="coffee-card">
+                    <div class="coffee-image">
+                        <img src="{{ url_for('static', filename='images/frappe.jpeg') }}" alt="frappe">
+                    </div>
+                    <div class="coffee-info">
+                        <h3>Frappe</h3>
+                        <p>Espresso and Chilled milk blended to  velvety microfoam.</p>
+                        <div class="card-bottom">
+                            <strong>₹120</strong>
+                            <button class="select-btn" data-name="Frappe" data-price="120">Select +</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="coffee-card">
+                    <div class="coffee-image">
+                        <img src="{{ url_for('static', filename='images/hotChocolate.jpeg') }}" alt="hotChocolate">
+                    </div>
+                    <div class="coffee-info">
+                        <h3>Hot Chocolate</h3>
+                        <p>Warm, rich and chocolatey goodness.</p>
+                        <div class="card-bottom">
+                            <strong>₹70</strong>
+                            <button class="select-btn" data-name="Hot Chocolate" data-price="70">Select +</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="order-summary">
+            <div>
+                <p class="summary-label">YOUR SELECTION</p>
+                <h3 id="selected-drink">No drink selected</h3>
+            </div>
+
+            <div class="summary-right">
+                <div>
+                    <p class="summary-label">TOTAL</p>
+                    <h3 id="selected-price">₹0</h3>
+                </div>
+                <button id="continue-btn" disabled>Continue →</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>More Espresso · Less Depresso ☕</p>
+    </footer>
+
+    <script>
+        const buttons = document.querySelectorAll(".select-btn");
+
+        const selectedDrink = document.getElementById("selected-drink");
+        const selectedPrice = document.getElementById("selected-price");
+        const continueBtn = document.getElementById("continue-btn");
+
+        buttons.forEach(button => {
+            button.addEventListener("click", () => {
+
+                const name = button.dataset.name;
+                const price = button.dataset.price;
+
+                selectedDrink.textContent = name;
+                selectedPrice.textContent = "₹" + price;
+
+                buttons.forEach(btn => {
+                    btn.textContent = "Select +";
+                    btn.classList.remove("selected");
+                });
+
+                button.textContent = "Selected ✓";
+                button.classList.add("selected");
+
+                continueBtn.disabled = false;
+            });
+        });
+
+        continueBtn.addEventListener("click", () => {
+            const drink = selectedDrink.textContent;
+
+                const form = document.createElement("form");
+
+                form.method = "POST";
+                form.action = "/payment";
+
+                const input = document.createElement("input");
+
+                input.type = "hidden";
+                input.name = "drink";
+                input.value = drink;
+
+                form.appendChild(input);
+
+                document.body.appendChild(form);
+
+                form.submit();
+
+});
+    </script>
+
+</body>
+</html>
